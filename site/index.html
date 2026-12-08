@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>qllabel — Brother labels, native on Linux</title>
+  <meta name="description" content="qllabel is a native Linux Qt label studio and direct-USB raster printer for the Brother QL-700. No P-touch Editor, no Wine, no CUPS driver. Ships as a single AppImage.">
+  <meta name="theme-color" content="#070b16">
+  <meta property="og:title" content="qllabel — Brother labels, native on Linux">
+  <meta property="og:description" content="Design, batch-print and split shipping labels on a Brother QL-700 directly over USB. Native Qt 6. Single AppImage. MIT licensed.">
+  <meta property="og:image" content="images/01-designer.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/qllabel.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Reusable inline icons (no external requests, works offline). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-usb" viewBox="0 0 24 24"><path d="M9 4v5M15 4v5M7 9h10v4a5 5 0 0 1-10 0zM12 18v3"/></symbol>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-printer" viewBox="0 0 24 24"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 15h10v6H7zM6.5 12h.01"/></symbol>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9.5 4v16M15.5 4v16"/></symbol>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-split" viewBox="0 0 24 24"><path d="M12 3v18M7 8l-4 4 4 4M17 8l4 4-4 4"/></symbol>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.2L2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.6 4.7L18 9.3l-4.4 1.6L12 15.6l-1.6-4.7L6 9.3l4.4-1.6z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-tag" viewBox="0 0 24 24"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.2"/></symbol>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+      <symbol fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="i-package" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 8.2L12 13l8.7-4.8M12 13v8"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="qllabel home">
+        <img src="images/qllabel.svg" width="30" height="30" alt="">
+        <span>qllabel</span>
+        <span class="brand-tag">Native label studio</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+        <span></span>
+      </button>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#how">How it works</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="download/qllabel-0.2.4-x86_64.AppImage" download>Download <span>.AppImage</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ------------------------------------------------------------------ hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse"></span> Native Linux · Brother QL-700 · AppImage</p>
+          <h1 id="hero-title">Labels that<br><span class="grad">just print</span> on Linux.</h1>
+          <p class="lede">
+            qllabel is a native Qt label studio and a direct-USB raster driver in one.
+            Design 62 × 100 mm labels, batch them from a CSV, split 4 × 6 shipping labels —
+            then print at 300 dpi <strong>without P-touch Editor, Wine, CUPS or a virtual machine.</strong>
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="download/qllabel-0.2.4-x86_64.AppImage" download>
+              <svg aria-hidden="true"><use href="#i-arrow-down"/></svg>
+              Download AppImage
+            </a>
+            <a class="btn btn-ghost" href="#screenshots">
+              See the app
+              <svg aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </div>
+          <p class="fineprint">Version 0.2.4 · x86_64 · MIT licensed · 100% offline · <a href="#install">install notes</a></p>
+          <ul class="hero-points" aria-label="Highlights">
+            <li>Direct USB</li>
+            <li>300 dpi</li>
+            <li>CSV batch</li>
+            <li>4 × 6 shipping labels</li>
+            <li>Calibration tools</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="window-frame">
+            <div class="window-bar" aria-hidden="true">
+              <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+              <span class="window-title">qllabel — Aurora Blend</span>
+              <span class="window-badge">Qt 6 · native</span>
+            </div>
+            <img src="images/01-designer.png" width="1360" height="860" fetchpriority="high" data-zoom
+                 alt="The qllabel designer showing a coffee label, a layers list, the canvas with a selected barcode and the properties inspector.">
+          </div>
+          <div class="float-card float-usb" aria-hidden="true">
+            <svg><use href="#i-usb"/></svg>
+            <strong>Direct USB</strong>
+            <span>04f9:2042</span>
+          </div>
+          <div class="float-card float-dpi" aria-hidden="true">
+            <strong>300 × 300</strong>
+            <span>dpi output</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip" aria-label="What qllabel does not need">
+      <div class="container trust-grid">
+        <div><strong>No P-touch Editor</strong><span>native Qt interface</span></div>
+        <div><strong>No Wine</strong><span>no Windows layer</span></div>
+        <div><strong>No CUPS driver</strong><span>raw USB raster</span></div>
+        <div><strong>No cloud</strong><span>labels stay local</span></div>
+        <div><strong>MIT licensed</strong><span>open source</span></div>
+      </div>
+    </div>
+
+    <!-- -------------------------------------------------------------- features -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Why qllabel</p>
+          <h2 id="features-title">A label printer should not require a second operating system.</h2>
+          <p class="section-lede">
+            The QL-700 is a solid little printer. Its Linux story is usually a workaround:
+            run the Windows editor, pass a USB device into a VM, install a driver stack.
+            qllabel removes the middle layers and talks to the hardware directly.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature reveal">
+            <div class="feature-icon"><svg aria-hidden="true"><use href="#i-usb"/></svg></div>
+            <h3>Direct USB printing</h3>
+            <p>qllabel speaks Brother's published raster command protocol over libusb. No CUPS queue, no kernel driver, no proprietary blob in the middle.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg aria-hidden="true"><use href="#i-monitor"/></svg></div>
+            <h3>Native Qt 6 desktop app</h3>
+            <p>Menus, keyboard shortcuts, undo/redo, snapping and a real inspector. It launches in a second, looks like a Linux app and works completely offline.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg aria-hidden="true"><use href="#i-printer"/></svg></div>
+            <h3>WYSIWYG at 300 dpi</h3>
+            <p>The editor, the 1-bit print preview and the printer use the same renderer. What you see is exactly what the QL-700 receives.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg aria-hidden="true"><use href="#i-table"/></svg></div>
+            <h3>Batch from a CSV</h3>
+            <p>Put <code>{{name}}</code> in any text, QR code or barcode, then load a CSV. One label per row, with <code>{{date}}</code> and <code>{{n}}</code> built in.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg aria-hidden="true"><use href="#i-split"/></svg></div>
+            <h3>4 × 6 shipping labels</h3>
+            <p>Carrier PDFs are split over two 62 × 100 mm labels. The join moves to a blank band where possible, so barcodes and addresses survive the seam.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature-icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+            <h3>Calibration, not guesswork</h3>
+            <p>Media checks, cut control, rotation and mirror settings, plus a calibration label with orientation markers, a big F, QR and barcode.</p>
+          </article>
+        </div>
+
+        <div class="detail-chips reveal" aria-label="More capabilities">
+          <span class="chip"><svg aria-hidden="true"><use href="#i-check"/></svg>Undo / redo</span>
+          <span class="chip"><svg aria-hidden="true"><use href="#i-check"/></svg>Snap to 0.2 mm</span>
+          <span class="chip"><svg aria-hidden="true"><use href="#i-check"/></svg>Rotate &amp; z-order</span>
+          <span class="chip"><svg aria-hidden="true"><use href="#i-check"/></svg>6 barcode types</span>
+          <span class="chip"><svg aria-hidden="true"><use href="#i-check"/></svg>QR error correction</span>
+          <span class="chip"><svg aria-hidden="true"><use href="#i-check"/></svg>PNG / JPG / SVG logos</span>
+          <span class="chip"><svg aria-hidden="true"><use href="#i-check"/></svg>Plain-JSON <code>.qllabel</code> files</span>
+          <span class="chip"><svg aria-hidden="true"><use href="#i-check"/></svg>CLI for scripting</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- comparison -->
+    <section class="section section-dark" id="compare" aria-labelledby="compare-title">
+      <div class="container compare">
+        <div class="compare-copy reveal">
+          <p class="kicker">The Linux detour</p>
+          <h2 id="compare-title">Skip the Windows detour.</h2>
+          <p class="section-lede">
+            P-touch Editor is capable software, but it is built for Windows. Running it on Linux
+            usually means a virtual machine or Wine, USB passthrough and a driver/CUPS chain.
+            qllabel is a native path to the same hardware.
+          </p>
+          <a class="btn btn-ghost" href="#how">See how it works <svg aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <p class="note">
+            “P-touch Editor”, “Brother” and “QL-700” are trademarks of Brother Industries.
+            qllabel is an independent project. The right-hand column describes common
+            community workarounds, not a requirement of Brother's software.
+          </p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">What you need</th>
+                <th scope="col">qllabel</th>
+                <th scope="col">Typical workaround</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Desktop app</th>
+                <td data-label="qllabel"><span class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Native Qt 6</span></td>
+                <td data-label="Typical workaround"><span class="no"><svg aria-hidden="true"><use href="#i-x"/></svg>Windows app in VM / Wine</span></td>
+              </tr>
+              <tr>
+                <th scope="row">USB access</th>
+                <td data-label="qllabel"><span class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg>Direct libusb</span></td>
+                <td data-label="Typical workaround"><span class="no"><svg aria-hidden="true"><use href="#i-x"/></svg>Passthrough or spooler</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Driver install</th>
+                <td data-label="qllabel"><span class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg>None</span></td>
+                <td data-label="Typical workaround"><span class="no"><svg aria-hidden="true"><use href="#i-x"/></svg>Brother driver + CUPS</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Label files</th>
+                <td data-label="qllabel"><span class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg>JSON <code>.qllabel</code></span></td>
+                <td data-label="Typical workaround"><span class="no"><svg aria-hidden="true"><use href="#i-x"/></svg>Proprietary <code>.lbx</code></span></td>
+              </tr>
+              <tr>
+                <th scope="row">Batch data</th>
+                <td data-label="qllabel"><span class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg>CSV with <code>{{field}}</code></span></td>
+                <td data-label="Typical workaround"><span class="no"><svg aria-hidden="true"><use href="#i-x"/></svg>Manual / spreadsheet import</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Footprint</th>
+                <td data-label="qllabel"><span class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg>One AppImage</span></td>
+                <td data-label="Typical workaround"><span class="no"><svg aria-hidden="true"><use href="#i-x"/></svg>VM image + Windows</span></td>
+              </tr>
+              <tr>
+                <th scope="row">License</th>
+                <td data-label="qllabel"><span class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg>MIT, open source</span></td>
+                <td data-label="Typical workaround"><span class="no"><svg aria-hidden="true"><use href="#i-x"/></svg>Proprietary</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ screenshots -->
+    <section class="section shots-section" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">A look inside</p>
+          <h2 id="screenshots-title">Designed to feel at home on Linux.</h2>
+          <p class="section-lede">
+            Every screenshot below is the real application, captured at 2× from the current build.
+            Click any image to inspect it full size.
+          </p>
+        </div>
+
+        <div class="gallery">
+          <figure class="shot span-7 reveal">
+            <div class="media">
+              <img src="images/02-text-inspector.png" width="1360" height="860" data-zoom
+                   alt="qllabel text inspector with font, size, alignment, shrink-to-fit and style controls.">
+            </div>
+            <figcaption>
+              <span class="num">01</span>
+              <div><h3>The inspector</h3><p>Position, size, rotation, typography, alignment, fit-to-box and white-on-black — all in millimetres and points.</p></div>
+            </figcaption>
+          </figure>
+
+          <figure class="shot span-5 reveal">
+            <div class="media">
+              <img src="images/03-batch-print.png" width="860" height="670" data-zoom
+                   alt="qllabel print dialog showing a 1-bit preview, CSV batch data and a two-label print count.">
+            </div>
+            <figcaption>
+              <span class="num">02</span>
+              <div><h3>Print preview &amp; CSV batch</h3><p>The exact 1-bit bitmap, the advertised label count, and a CSV that turns one design into many labels.</p></div>
+            </figcaption>
+          </figure>
+
+          <figure class="shot span-5 reveal">
+            <div class="media">
+              <img src="images/04-printer-settings.png" width="680" height="830" data-zoom
+                   alt="qllabel printer settings for USB connection, cutting, media checks and calibration.">
+            </div>
+            <figcaption>
+              <span class="num">03</span>
+              <div><h3>Printer settings</h3><p>USB or kernel backend, cutting, media verification, rotation, mirroring and print-quality controls.</p></div>
+            </figcaption>
+          </figure>
+
+          <figure class="shot span-7 reveal">
+            <div class="media">
+              <img src="images/05-shipping-split.png" width="860" height="700" data-zoom
+                   alt="qllabel shipping label dialog showing a 4 by 6 label split into two previews.">
+            </div>
+            <figcaption>
+              <span class="num">04</span>
+              <div><h3>4 × 6 shipping labels</h3><p>Drop in a carrier PDF or image. qllabel scales and splits it into two label-sized pieces, with a preview before printing.</p></div>
+            </figcaption>
+          </figure>
+
+          <figure class="shot span-7 reveal">
+            <div class="media">
+              <img src="images/06-calibration.png" width="1360" height="860" data-zoom
+                   alt="qllabel calibration label with TOP-LEFT and BOTTOM-RIGHT markers, a large F, QR code and barcode.">
+            </div>
+            <figcaption>
+              <span class="num">05</span>
+              <div><h3>Calibration label</h3><p>Orientation markers, a big F, a QR code and a barcode. If it prints upside-down or mirrored, fix it once in Settings.</p></div>
+            </figcaption>
+          </figure>
+
+          <figure class="shot span-5 reveal">
+            <div class="media">
+              <img src="images/07-about.png" width="560" height="346" data-zoom
+                   alt="The qllabel about dialog listing direct USB printing, native Qt and MIT licensing.">
+            </div>
+            <figcaption>
+              <span class="num">06</span>
+              <div><h3>Small, honest, independent</h3><p>No account, no telemetry, no Brother software. The whole application is MIT licensed.</p></div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------- how -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Under the hood</p>
+          <h2 id="how-title">From millimetres to raster, in one process.</h2>
+          <p class="section-lede">
+            There is no spooler in the middle. qllabel renders at the printer's native resolution,
+            reduces the design to one bit per dot, and streams the rows over USB using Brother's
+            published command set.
+          </p>
+        </div>
+
+        <div class="how-grid">
+          <div class="pipeline reveal">
+            <div class="pipeline-step">
+              <span class="step-num">01</span>
+              <div><h3>Design in Qt</h3><p>Text, QR, Code 128 and friends, shapes and images on the real 1109 × 696 dot printable area. Units are millimetres.</p></div>
+            </div>
+            <div class="pipeline-step">
+              <span class="step-num">02</span>
+              <div><h3>Rasterise at 300 dpi</h3><p>The editor, preview and print job share the same drawing code, so there are no surprises at the printer.</p></div>
+            </div>
+            <div class="pipeline-step">
+              <span class="step-num">03</span>
+              <div><h3>Encode the job</h3><p>Rows are padded to the 720-pin head and wrapped in the QL-700 raster commands, with optional PackBits compression.</p></div>
+            </div>
+            <div class="pipeline-step">
+              <span class="step-num">04</span>
+              <div><h3>Send over libusb</h3><p>The app checks the loaded roll, sends the stream, and waits for the printer to confirm completion. No CUPS involved.</p></div>
+            </div>
+          </div>
+
+          <aside class="tech-card reveal" aria-label="Printer geometry">
+            <div class="tech-card-head">
+              <strong>QL-700 geometry</strong>
+              <span>300 dpi · direct thermal · die-cut</span>
+            </div>
+            <pre aria-label="Printer geometry and command summary"><span class="c"># 62 × 100 mm, landscape</span>
+head      = <span class="k">720</span> pins / <span class="k">90</span> bytes per row
+printable = <span class="k">696</span> × <span class="k">1109</span> dots @ 300 dpi
+job       = ESC @ + ESC i S + ESC i z
+raster    = <span class="s">'g'</span> + 90 bytes, per row
+finish    = <span class="s">0x0C</span> + <span class="s">0x1A</span>
+transport = libusb bulk transfer</pre>
+            <div class="tech-card-foot">
+              62 mm tape uses 696 of the 720 pins, centred with 12 blank pins each side.
+              USB ID <code>04f9:2042</code>.
+            </div>
+          </aside>
+        </div>
+
+        <details class="tech-notes reveal">
+          <summary>Technical notes, command line and file format</summary>
+          <div class="tech-notes-body">
+            <ul>
+              <li>Landscape designs are rotated 90° clockwise before sending; the QL-700 also expects the bitmap mirrored, which is enabled by default.</li>
+              <li>The 62 × 100 mm die-cut label is 1109 rows at 300 dpi. The experimental 600 dpi feed mode doubles that to 2218 rows; it is off by default because some units print it at half length.</li>
+              <li>Before every print qllabel reads the 32-byte printer status and refuses to continue if the loaded roll does not match the selected media (unless you disable that check). Cover-open, no-media and jam errors are surfaced in the UI.</li>
+              <li>Documents are plain JSON (<code>.qllabel</code>): a media key, orientation and an array of objects with millimetre positions. They diff and version cleanly.</li>
+              <li>Command line: <code>qllabel print</code>, <code>print-shipping</code>, <code>render</code>, <code>status</code>, <code>devices</code> and <code>test-pattern</code>. <code>--dry-run</code> writes the raw printer stream instead of printing.</li>
+            </ul>
+            <pre class="codeblock"><code>qllabel print examples/shipping.qllabel --csv examples/addresses.csv --copies 2
+qllabel print-shipping label.pdf --overlap-mm 2
+qllabel render label.qllabel preview.png --raster
+qllabel status</code><button class="copy" type="button">Copy</button></pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------- install -->
+    <section class="section install" id="install" aria-labelledby="install-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Get started</p>
+          <h2 id="install-title">One AppImage. One udev rule. Done.</h2>
+          <p class="section-lede">
+            Download, make it executable, print. The AppImage carries Python, Qt and qllabel
+            itself, so nothing is installed system-wide. The one-time udev rule gives your
+            desktop user permission to open the printer over USB.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <aside class="download-card reveal" aria-label="Download">
+            <span class="os-label"><svg style="width:12px;height:12px" aria-hidden="true"><use href="#i-package"/></svg> Linux · x86_64 · glibc 2.38+</span>
+            <h3>qllabel 0.2.4</h3>
+            <p>Native Qt label studio + direct USB raster printing. No root, no installation, no account.</p>
+            <a class="btn btn-primary download-btn" href="download/qllabel-0.2.4-x86_64.AppImage" download>
+              <svg aria-hidden="true"><use href="#i-arrow-down"/></svg>
+              Download AppImage
+            </a>
+            <span class="download-file">qllabel-0.2.4-x86_64.AppImage</span>
+            <div class="download-meta">
+              <div><span>Version</span><strong>0.2.4</strong></div>
+              <div><span>File size</span><strong>74.0 MiB</strong></div>
+              <div class="sha"><span>SHA-256</span><strong>4147026229ebe87bfcf1df620669e4abb36a6332abce6f99d37c3b1ee7abbc9d</strong></div>
+            </div>
+          </aside>
+
+          <div class="steps">
+            <div class="step reveal">
+              <span class="step-num">01</span>
+              <div>
+                <h3>Download and launch</h3>
+                <p>Make the AppImage executable and run it. No installation step.</p>
+                <pre class="codeblock"><code>chmod +x qllabel-0.2.4-x86_64.AppImage
+./qllabel-0.2.4-x86_64.AppImage</code><button class="copy" type="button">Copy</button></pre>
+                <p>No FUSE on your system? Run <code>./qllabel-0.2.4-x86_64.AppImage --appimage-extract-and-run</code> instead.</p>
+              </div>
+            </div>
+
+            <div class="step reveal">
+              <span class="step-num">02</span>
+              <div>
+                <h3>Give your user USB access — once</h3>
+                <p>This is the only command that needs sudo. Replug the printer afterwards.</p>
+                <pre class="codeblock"><code>sudo tee /etc/udev/rules.d/70-brother-ql.rules &gt;/dev/null &lt;&lt;'EOF'
+SUBSYSTEM=="usb", ATTR{idVendor}=="04f9", ATTR{idProduct}=="2042", TAG+="uaccess", MODE="0660"
+EOF
+sudo udevadm control --reload-rules
+sudo udevadm trigger --subsystem-match=usb</code><button class="copy" type="button">Copy</button></pre>
+                <p><a href="download/70-brother-ql.rules" download>Download the udev rule</a> if you prefer to copy it into place yourself.</p>
+              </div>
+            </div>
+
+            <div class="step reveal">
+              <span class="step-num">03</span>
+              <div>
+                <h3>Turn off Editor Lite</h3>
+                <p>The QL-700 has a mode where it presents itself as a USB flash drive instead of a printer. Hold the <strong>Editor Lite</strong> button until its green LED goes out, then replug the cable.</p>
+                <p><code>lsusb</code> should show <code>04f9:2042</code>. If you only see a mass-storage device, Editor Lite is still on.</p>
+              </div>
+            </div>
+
+            <div class="step reveal">
+              <span class="step-num">04</span>
+              <div>
+                <h3>Check the roll and calibrate</h3>
+                <p>Print the calibration label once. Hold it so the text reads normally and follow the markers.</p>
+                <pre class="codeblock"><code>./qllabel-0.2.4-x86_64.AppImage devices
+./qllabel-0.2.4-x86_64.AppImage status
+./qllabel-0.2.4-x86_64.AppImage test-pattern</code><button class="copy" type="button">Copy</button></pre>
+                <p>Upside-down? Tick <strong>Rotate output 180°</strong>. Mirrored text? Tick <strong>Mirror design</strong> (on by default for the QL-700).</p>
+              </div>
+            </div>
+
+            <div class="editor-lite reveal">
+              <svg aria-hidden="true"><use href="#i-alert"/></svg>
+              <div><strong>First-run tip:</strong> use 62 × 100 mm die-cut labels (DK-11202 or compatible). The app verifies the loaded roll before printing so you do not waste a label on the wrong media.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------------------- faq -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Straight answers</p>
+          <h2 id="faq-title">Questions, before you print.</h2>
+          <p class="section-lede">The short version: it is a native Linux app for the QL-700 that talks directly to the printer. Here are the details.</p>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq reveal">
+            <summary>Which printers and labels are supported?</summary>
+            <div class="faq-body">
+              <p>The Brother QL-700 (<code>04f9:2042</code>) with 62 mm die-cut stock: 62 × 100 mm (DK-11202 and compatibles) and 62 × 29 mm. Other QL media are a few lines in <code>media.py</code>, but continuous rolls and other QL models have not been validated.</p>
+            </div>
+          </details>
+          <details class="faq reveal">
+            <summary>Do I need P-touch Editor, Wine, CUPS or a driver?</summary>
+            <div class="faq-body">
+              <p>No. qllabel is a native Qt application that opens the printer with libusb and speaks Brother's published raster command protocol. There is no Windows layer, no CUPS queue and no proprietary driver. The udev rule simply grants your user permission to access the USB device.</p>
+            </div>
+          </details>
+          <details class="faq reveal">
+            <summary>Why an AppImage?</summary>
+            <div class="faq-body">
+              <p>It bundles Python, Qt and the app into one file that runs on current x86_64 Linux desktops (glibc 2.38+, e.g. Ubuntu 24.04+, Fedora 39+, Debian 13+) without touching system packages. It needs FUSE 2, or use <code>--appimage-extract-and-run</code>. On some X11 systems you may also need <code>libxcb-cursor0</code>; that is a Qt platform dependency, not a qllabel dependency. Older distros can install from source or rebuild the AppImage on their toolchain.</p>
+            </div>
+          </details>
+          <details class="faq reveal">
+            <summary>Can it print standard 4 × 6 shipping labels?</summary>
+            <div class="faq-body">
+              <p>Yes. A 4 × 6 inch label (101.6 × 152.4 mm) is wider than 62 mm tape, so qllabel splits it into two 62 × 100 mm labels and prints them in order. The join is nudged to a blank band where possible; you can also add an overlap in millimetres.</p>
+            </div>
+          </details>
+          <details class="faq reveal">
+            <summary>How does batch printing work?</summary>
+            <div class="faq-body">
+              <p>Put <code>{{name}}</code>, <code>{{street}}</code> or any other header from your CSV into a text, QR or barcode object. In the Print dialog choose the CSV; qllabel prints one label per row, multiplied by the copies setting. <code>{{date}}</code> and <code>{{n}}</code> are built in.</p>
+            </div>
+          </details>
+          <details class="faq reveal">
+            <summary>What about 600 dpi?</summary>
+            <div class="faq-body">
+              <p>The QL-700 supports 300 × 600 dpi in an expanded feed mode. qllabel exposes it as an experimental setting because some units print the label at half length. Native 300 dpi is the default and gives the best-tested results.</p>
+            </div>
+          </details>
+          <details class="faq reveal">
+            <summary>Is it affiliated with Brother?</summary>
+            <div class="faq-body">
+              <p>No. qllabel is an independent MIT-licensed project. It contains no Brother software, fonts or artwork; printing uses the raster command protocol Brother documents for developers. “Brother”, “P-touch” and “QL-700” are trademarks of their owner.</p>
+            </div>
+          </details>
+          <details class="faq reveal">
+            <summary>Can I use it from scripts or build from source?</summary>
+            <div class="faq-body">
+              <p>Both. The CLI covers printing, rendering, status, devices and shipping-label splitting. The source tree includes tests and an installer; <code>scripts/make_appimage.sh</code> builds the AppImage from scratch. Documents are plain JSON, so they are easy to generate from other tools.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ------------------------------------------------------------------ footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="images/qllabel.svg" width="28" height="28" alt="">
+            <span>qllabel</span>
+          </div>
+          <p>A native Linux label studio and direct-USB raster printer for the Brother QL-700. Labels should not require a second operating system.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Explore</h4>
+          <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#how">How it works</a>
+          <a href="#install">Install</a>
+        </div>
+        <div class="footer-links">
+          <h4>Project</h4>
+          <a href="../README.md">README</a>
+          <a href="../LICENSE">MIT license</a>
+          <a href="#faq">FAQ</a>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> qllabel contributors · Version 0.2.4</span>
+        <span>Not affiliated with Brother Industries. “Brother”, “P-touch” and “QL-700” are trademarks of their owner.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lightbox-close" type="button" aria-label="Close image">×</button>
+    <img alt="">
+  </div>
+
+  <script>
+    (() => {
+      const header = document.querySelector('.site-header');
+      const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('.nav-links');
+      toggle?.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      nav?.addEventListener('click', (event) => {
+        if (event.target.closest('a')) {
+          nav.classList.remove('open');
+          toggle?.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.querySelectorAll('.copy').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const code = button.parentElement.querySelector('code');
+          if (!code) return;
+          try {
+            await navigator.clipboard.writeText(code.textContent.trim());
+            const old = button.textContent;
+            button.textContent = 'Copied';
+            setTimeout(() => { button.textContent = old; }, 1400);
+          } catch {
+            const selection = window.getSelection();
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            selection.removeAllRanges();
+            selection.addRange(range);
+            button.textContent = 'Select + copy';
+          }
+        });
+      });
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImage = lightbox.querySelector('img');
+      const closeLightbox = () => {
+        lightbox.hidden = true;
+        document.body.classList.remove('no-scroll');
+      };
+      document.querySelectorAll('img[data-zoom]').forEach((image) => {
+        image.addEventListener('click', () => {
+          lightboxImage.src = image.currentSrc || image.src;
+          lightboxImage.alt = image.alt;
+          lightbox.hidden = false;
+          document.body.classList.add('no-scroll');
+        });
+      });
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox || event.target.closest('.lightbox-close')) closeLightbox();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !lightbox.hidden) closeLightbox();
+      });
+
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px' });
+        reveals.forEach((element) => observer.observe(element));
+      } else {
+        reveals.forEach((element) => element.classList.add('in'));
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+ "format": "qllabel",
+ "version": 1,
+ "media": "62x100",
+ "orientation": "landscape",
+ "items": [
+  {"type": "text", "x": 30, "y": 24, "w": 1050, "h": 90, "rotation": 0,
+   "props": {"text": "SHIP TO", "font": "Sans Serif", "size": 22.0, "bold": true, "halign": "left", "valign": "middle", "fit": true, "invert": true}},
+  {"type": "text", "x": 30, "y": 130, "w": 760, "h": 300, "rotation": 0,
+   "props": {"text": "{{name}}\n{{street}}\n{{city}}", "font": "Sans Serif", "size": 40.0, "bold": false, "halign": "left", "valign": "top", "fit": true, "invert": false}},
+  {"type": "qr", "x": 820, "y": 140, "w": 260, "h": 260, "rotation": 0,
+   "props": {"data": "{{order}}", "ec": "M"}},
+  {"type": "barcode", "x": 30, "y": 470, "w": 700, "h": 190, "rotation": 0,
+   "props": {"data": "{{order}}", "symbology": "code128", "show_text": true}},
+  {"type": "text", "x": 800, "y": 580, "w": 280, "h": 80, "rotation": 0,
+   "props": {"text": "{{date}}  #{{n}}", "font": "Sans Serif", "size": 16.0, "bold": false, "halign": "right", "valign": "bottom", "fit": true, "invert": false}}
+ ]
+}

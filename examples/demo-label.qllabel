@@ -1,0 +1,26 @@
+{
+ "format": "qllabel",
+ "version": 1,
+ "media": "62x100",
+ "orientation": "landscape",
+ "items": [
+  {"type": "text", "x": 40, "y": 34, "w": 1029, "h": 84, "rotation": 0,
+   "props": {"text": "QL-700  ·  DIRECT THERMAL  ·  62 x 100 mm", "font": "Inter", "size": 19.0, "bold": true, "italic": false, "halign": "left", "valign": "middle", "fit": true, "invert": true}},
+  {"type": "text", "x": 40, "y": 142, "w": 700, "h": 126, "rotation": 0,
+   "props": {"text": "AURORA BLEND", "font": "Inter", "size": 66.0, "bold": true, "italic": false, "halign": "left", "valign": "middle", "fit": true, "invert": false}},
+  {"type": "text", "x": 40, "y": 270, "w": 700, "h": 54, "rotation": 0,
+   "props": {"text": "MEDIUM ROAST  ·  WHOLE BEAN  ·  250 g", "font": "Inter", "size": 18.0, "bold": false, "italic": false, "halign": "left", "valign": "middle", "fit": true, "invert": false}},
+  {"type": "shape", "x": 40, "y": 336, "w": 700, "h": 5, "rotation": 0,
+   "props": {"shape": "rect", "stroke_mm": 0.0, "fill": true}},
+  {"type": "text", "x": 40, "y": 368, "w": 700, "h": 118, "rotation": 0,
+   "props": {"text": "Roasted in small batches.\nNotes: cocoa, plum, brown sugar.", "font": "Inter", "size": 17.0, "bold": false, "italic": false, "halign": "left", "valign": "top", "fit": true, "invert": false}},
+  {"type": "barcode", "x": 40, "y": 530, "w": 640, "h": 126, "rotation": 0,
+   "props": {"data": "QLL-2042-250", "symbology": "code128", "show_text": true}},
+  {"type": "qr", "x": 792, "y": 150, "w": 245, "h": 245, "rotation": 0,
+   "props": {"data": "https://qllabel.app", "ec": "M"}},
+  {"type": "text", "x": 760, "y": 430, "w": 310, "h": 110, "rotation": 0,
+   "props": {"text": "BATCH 024\nBEST BEFORE\n06 / 2027", "font": "Inter", "size": 16.0, "bold": true, "italic": false, "halign": "right", "valign": "top", "fit": true, "invert": false}},
+  {"type": "text", "x": 760, "y": 575, "w": 310, "h": 80, "rotation": 0,
+   "props": {"text": "ROASTED\n08 DEC 2026", "font": "Inter", "size": 10.0, "bold": false, "italic": false, "halign": "right", "valign": "bottom", "fit": true, "invert": false}}
+ ]
+}

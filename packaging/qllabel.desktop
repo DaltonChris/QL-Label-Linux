@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=qllabel
+GenericName=Label Designer
+Comment=Design and print labels on a Brother QL-700
+Exec=qllabel gui %f
+Icon=qllabel
+Terminal=false
+Categories=Graphics;Office;
+Keywords=label;brother;printer;barcode;
+StartupWMClass=qllabel
